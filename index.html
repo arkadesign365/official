@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arka Design | Creative Studio</title>
+<meta name="description" content="Arka Design - Creative Studio per branding, fotografia, video, social media e web design.">
+
+<style>
+/* =========================================================
+RESET
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#f5f4ef;
+color:#111;
+overflow:hidden;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+button,input,textarea{
+font-family:inherit;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+/* =========================================================
+HEADER
+========================================================= */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:78px;
+z-index:2000;
+
+padding:10px 4%;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+background:rgba(245,244,239,.92);
+backdrop-filter:blur(18px);
+
+border-bottom:1px solid rgba(0,0,0,.1);
+
+}
+
+.header-logo{
+display:flex;
+align-items:center;
+}
+
+.header-logo img{
+width:145px;
+max-height:58px;
+object-fit:contain;
+}
+
+.menu-button{
+width:46px;
+height:46px;
+
+border:1px solid #111;
+background:transparent;
+
+cursor:pointer;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+position:relative;
+
+transition:.35s ease;
+
+}
+
+.menu-button:hover,
+.menu-button.active{
+background:#111;
+}
+
+.menu-button span{
+position:absolute;
+width:19px;
+height:1.5px;
+background:#111;
+transition:.35s ease;
+}
+
+.menu-button:hover span,
+.menu-button.active span{
+background:#fff;
+}
+
+.menu-button span:first-child{
+transform:translateY(-4px);
+}
+
+.menu-button span:last-child{
+transform:translateY(4px);
+}
+
+.menu-button.active span:first-child{
+transform:rotate(45deg);
+}
+
+.menu-button.active span:last-child{
+transform:rotate(-45deg);
+}
+
+/* pulse ring che invita ad aprire il menu */
+.menu-button::before{
+content:"";
+position:absolute;
+inset:-6px;
+border:1px solid rgba(17,17,17,.35);
+border-radius:50%;
+animation:menuPulse 2.6s ease-out infinite;
+pointer-events:none;
+}
+
+.menu-button.active::before{
+animation:none;
+opacity:0;
+}
+
+@keyframes menuPulse{
+0%{transform:scale(.85);opacity:.9;}
+70%{transform:scale(1.35);opacity:0;}
+100%{transform:scale(1.35);opacity:0;}
+}
+
+.menu-hint{
+position:absolute;
+top:100%;
+right:0;
+margin-top:10px;
+
+white-space:nowrap;
+
+background:#111;
+color:#fff;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+padding:8px 12px;
+
+opacity:0;
+transform:translateY(-6px);
+
+pointer-events:none;
+
+transition:.4s ease;
+}
+
+.menu-hint::after{
+content:"";
+position:absolute;
+top:-4px;
+right:16px;
+width:8px;
+height:8px;
+background:#111;
+transform:rotate(45deg);
+}
+
+.menu-hint.show{
+opacity:1;
+transform:translateY(0);
+animation:hintFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes hintFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-4px);}
+}
+
+/* =========================================================
+MENU
+========================================================= */
+
+.menu-overlay{
+position:fixed;
+inset:0;
+z-index:1500;
+
+background:#111;
+color:#fff;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+opacity:0;
+visibility:hidden;
+transform:translateY(-20px);
+
+transition:.5s ease;
+
+}
+
+.menu-overlay.open{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+.menu-content{
+width:84%;
+max-width:1000px;
+}
+
+.menu-label{
+display:block;
+
+color:#777;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:3px;
+
+margin-bottom:25px;
+
+opacity:0;
+transform:translateX(-30px);
+transition:.6s cubic-bezier(.22,1,.36,1);
+}
+
+.menu-overlay.open .menu-label{
+opacity:1;
+transform:translateX(0);
+}
+
+.menu-links{
+display:flex;
+flex-direction:column;
+}
+
+.menu-link{
+display:flex;
+align-items:center;
+gap:18px;
+
+padding:13px 0;
+
+border-bottom:1px solid #333;
+
+font-size:clamp(27px,5vw,58px);
+letter-spacing:-3px;
+
+opacity:0;
+transform:translateX(-30px);
+
+transition:.6s cubic-bezier(.22,1,.36,1);
+
+position:relative;
+overflow:hidden;
+
+}
+
+.menu-overlay.open .menu-link{
+opacity:1;
+transform:translateX(0);
+}
+
+.menu-overlay.open .menu-link:nth-child(1){transition-delay:.05s}
+.menu-overlay.open .menu-link:nth-child(2){transition-delay:.10s}
+.menu-overlay.open .menu-link:nth-child(3){transition-delay:.15s}
+.menu-overlay.open .menu-link:nth-child(4){transition-delay:.20s}
+.menu-overlay.open .menu-link:nth-child(5){transition-delay:.25s}
+.menu-overlay.open .menu-link:nth-child(6){transition-delay:.30s}
+
+.menu-link:hover{
+padding-left:20px;
+color:#aaa;
+}
+
+.menu-link::after{
+content:"";
+position:absolute;
+left:0;
+bottom:0;
+height:1px;
+width:0;
+background:#fff;
+transition:width .45s ease;
+}
+
+.menu-link:hover::after{
+width:100%;
+}
+
+.menu-link-number{
+width:25px;
+color:#666;
+font-size:9px;
+letter-spacing:1px;
+}
+
+/* =========================================================
+PAGINE
+========================================================= */
+
+main{
+width:100%;
+height:100vh;
+position:relative;
+}
+
+.page{
+position:absolute;
+inset:0;
+
+width:100%;
+height:100vh;
+
+overflow-y:auto;
+
+padding:110px 6% 50px;
+
+opacity:0;
+visibility:hidden;
+
+transform:translateY(25px);
+
+transition:
+    opacity .5s ease,
+    transform .6s cubic-bezier(.22,1,.36,1);
+
+}
+
+.page.active{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+/* =========================================================
+HOME LUXURY
+========================================================= */
+
+#home{
+padding-left:7%;
+padding-right:7%;
+
+overflow:hidden;
+
+display:flex;
+align-items:center;
+
+}
+
+.hero{
+position:relative;
+}
+
+.hero-content{
+max-width:1000px;
+}
+
+.hero-label{
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:4px;
+color:#777;
+margin-bottom:28px;
+
+opacity:0;
+transform:translateY(14px);
+animation:heroRise .8s cubic-bezier(.22,1,.36,1) .1s forwards;
+}
+
+.hero h1{
+font-size:clamp(55px,9vw,125px);
+line-height:.82;
+letter-spacing:-7px;
+max-width:1000px;
+}
+
+.hero h1 .line{
+display:block;
+overflow:hidden;
+}
+
+.hero h1 .line span.reveal{
+display:inline-block;
+opacity:0;
+transform:translateY(100%);
+animation:heroRise .9s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero h1 .line:nth-child(1) span.reveal{animation-delay:.25s;}
+.hero h1 .line:nth-child(2) span.reveal{animation-delay:.4s;}
+.hero h1 .line:nth-child(3) span.reveal{animation-delay:.55s;}
+
+.hero h1 span.outline{
+color:transparent;
+-webkit-text-stroke:1.5px #111;
+}
+
+@keyframes heroRise{
+from{opacity:0;transform:translateY(100%);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.hero-description{
+max-width:560px;
+margin-top:38px;
+color:#555;
+font-size:15px;
+line-height:1.7;
+
+opacity:0;
+transform:translateY(14px);
+animation:heroRise .8s cubic-bezier(.22,1,.36,1) .7s forwards;
+}
+
+.hero-menu-call{
+display:inline-flex;
+align-items:center;
+gap:15px;
+
+margin-top:35px;
+
+padding:16px 24px;
+
+background:#111;
+color:#fff;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+transition:.35s ease;
+
+opacity:0;
+transform:translateY(14px);
+animation:heroRise .8s cubic-bezier(.22,1,.36,1) .85s forwards;
+}
+
+.hero-menu-call:hover{
+background:#333;
+transform:translateY(-4px);
+}
+
+.hero-menu-call svg{
+transition:.35s ease;
+}
+
+.hero-menu-call:hover svg{
+transform:translateX(5px);
+}
+
+.hero-decoration{
+position:absolute;
+right:-130px;
+bottom:80px;
+
+width:520px;
+height:520px;
+
+border:1px solid rgba(0,0,0,.12);
+border-radius:50%;
+
+animation:slowSpin 40s linear infinite;
+
+}
+
+.hero-decoration::before{
+content:"";
+position:absolute;
+inset:45px;
+
+border:1px solid rgba(0,0,0,.08);
+border-radius:50%;
+
+}
+
+.hero-decoration::after{
+content:"ARKA DESIGN";
+
+position:absolute;
+
+right:75px;
+top:245px;
+
+font-size:8px;
+letter-spacing:4px;
+color:#888;
+
+transform:rotate(90deg);
+
+}
+
+@keyframes slowSpin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.home-bottom{
+position:absolute;
+left:7%;
+right:7%;
+bottom:25px;
+
+display:flex;
+justify-content:space-between;
+
+color:#888;
+
+font-size:8px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+opacity:0;
+animation:heroRise 1s ease .9s forwards;
+}
+
+.home-bottom .blinking-cta{
+display:inline-flex;
+align-items:center;
+gap:8px;
+}
+
+.home-bottom .blinking-cta::before{
+content:"";
+width:6px;
+height:6px;
+border-radius:50%;
+background:#111;
+animation:dotBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes dotBlink{
+0%,100%{opacity:1;}
+50%{opacity:.15;}
+}
+
+/* =========================================================
+TITOLI
+========================================================= */
+
+.section-header{
+margin-bottom:55px;
+}
+
+.section-number{
+display:block;
+
+color:#888;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:3px;
+
+margin-bottom:20px;
+
+}
+
+.section-title{
+font-size:clamp(48px,7vw,90px);
+line-height:.85;
+letter-spacing:-5px;
+}
+
+/* animazione reveal generica basata su IntersectionObserver */
+.reveal-up{
+opacity:0;
+transform:translateY(30px);
+transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal-up.in-view{
+opacity:1;
+transform:translateY(0);
+}
+
+/* =========================================================
+SERVIZI
+========================================================= */
+
+.services-page{
+background:#f5f4ef;
+}
+
+.services-intro{
+max-width:700px;
+color:#666;
+font-size:14px;
+line-height:1.8;
+margin-bottom:45px;
+}
+
+.services{
+border-top:1px solid #bbb;
+}
+
+.service{
+display:grid;
+grid-template-columns:60px 1fr 30px;
+gap:20px;
+
+padding:30px 0;
+
+border-bottom:1px solid #bbb;
+
+transition:.4s ease;
+
+}
+
+.service:hover{
+padding-left:18px;
+background:rgba(0,0,0,.025);
+}
+
+.service:hover .service-arrow{
+transform:translate(4px,-4px) rotate(0deg);
+}
+
+.service-number{
+color:#999;
+font-size:9px;
+}
+
+.service h3{
+font-size:clamp(21px,2.8vw,34px);
+font-weight:400;
+margin-bottom:9px;
+}
+
+.service p{
+max-width:650px;
+color:#666;
+font-size:12px;
+line-height:1.7;
+}
+
+.service-arrow{
+font-size:20px;
+display:inline-block;
+transition:transform .35s ease;
+}
+
+/* =========================================================
+STUDIO
+========================================================= */
+
+.studio-page{
+background:#111;
+color:#fff;
+
+display:flex;
+align-items:center;
+
+}
+
+.studio-grid{
+width:100%;
+
+display:grid;
+grid-template-columns:.5fr 1.5fr;
+gap:70px;
+
+}
+
+.studio-page .section-number{
+color:#666;
+}
+
+.studio-main-text{
+font-size:clamp(32px,5vw,70px);
+line-height:1;
+letter-spacing:-3px;
+max-width:950px;
+}
+
+.studio-main-text span{
+color:#777;
+}
+
+.studio-description{
+max-width:650px;
+
+margin-top:40px;
+
+color:#999;
+
+font-size:14px;
+line-height:1.9;
+
+}
+
+.studio-details{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+
+margin-top:60px;
+
+}
+
+.studio-detail{
+border-top:1px solid #333;
+padding-top:15px;
+transition:.4s ease;
+}
+
+.studio-detail:hover{
+border-top-color:#fff;
+transform:translateY(-4px);
+}
+
+.studio-detail strong{
+display:block;
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.studio-detail p{
+color:#777;
+font-size:11px;
+line-height:1.6;
+}
+
+/* =========================================================
+PORTFOLIO
+========================================================= */
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+.portfolio-item{
+height:340px;
+overflow:hidden;
+position:relative;
+background:#ddd;
+}
+
+.portfolio-item.large{
+height:460px;
+}
+
+.portfolio-image{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.8s ease;
+}
+
+.portfolio-item:hover .portfolio-image{
+transform:scale(1.07);
+}
+
+.portfolio-overlay{
+position:absolute;
+inset:0;
+
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+
+padding:25px;
+
+color:#fff;
+
+background:linear-gradient(
+    transparent,
+    rgba(0,0,0,.8)
+);
+
+}
+
+.portfolio-overlay span{
+font-size:8px;
+text-transform:uppercase;
+letter-spacing:2px;
+color:#ccc;
+}
+
+.portfolio-overlay h3{
+font-size:27px;
+margin-top:5px;
+}
+
+/* =========================================================
+ASSISTENZA
+========================================================= */
+
+.form-container{
+max-width:900px;
+margin:auto;
+}
+
+.form-intro{
+max-width:650px;
+color:#666;
+font-size:14px;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.form-group.full{
+grid-column:1/-1;
+}
+
+.form-group label{
+font-size:8px;
+text-transform:uppercase;
+letter-spacing:2px;
+color:#777;
+}
+
+.form-group input,
+.form-group textarea{
+border:1px solid #ccc;
+background:#fff;
+padding:15px;
+
+outline:none;
+
+font-size:12px;
+
+transition:.3s ease;
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+border-color:#111;
+box-shadow:0 0 0 3px rgba(17,17,17,.08);
+}
+
+.form-group textarea{
+min-height:170px;
+resize:vertical;
+}
+
+.form-submit{
+margin-top:25px;
+
+border:none;
+background:#111;
+color:#fff;
+
+padding:16px 25px;
+
+cursor:pointer;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+transition:.35s ease;
+
+}
+
+.form-submit:hover{
+background:#333;
+transform:translateY(-3px);
+}
+
+/* =========================================================
+CONTATTI
+========================================================= */
+
+.contact-page{
+background:#e8e7e1;
+
+display:flex;
+align-items:center;
+
+}
+
+.contact h2{
+font-size:clamp(55px,8vw,110px);
+line-height:.82;
+letter-spacing:-6px;
+}
+
+.contact h2 span{
+color:transparent;
+-webkit-text-stroke:1.3px #111;
+}
+
+.contact-info{
+display:flex;
+gap:12px;
+margin-top:40px;
+}
+
+.contact-button{
+padding:15px 22px;
+border:1px solid #111;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+transition:.35s ease;
+
+}
+
+.contact-button:hover{
+background:#111;
+color:#fff;
+transform:translateY(-3px);
+}
+
+/* =========================================================
+INFO LEGALI
+========================================================= */
+
+.legal-page{
+background:#111;
+color:#fff;
+
+position:relative;
+overflow-y:auto;
+overflow-x:hidden;
+
+}
+
+.legal-bg-orbit{
+position:absolute;
+top:-180px;
+right:-180px;
+
+width:520px;
+height:520px;
+
+border:1px solid rgba(255,255,255,.06);
+border-radius:50%;
+
+pointer-events:none;
+animation:slowSpin 60s linear infinite;
+}
+
+.legal-bg-orbit::before{
+content:"";
+position:absolute;
+inset:60px;
+border:1px solid rgba(255,255,255,.05);
+border-radius:50%;
+}
+
+.legal-bg-orbit::after{
+content:"";
+position:absolute;
+inset:120px;
+border:1px solid rgba(255,255,255,.04);
+border-radius:50%;
+}
+
+.legal-content{
+max-width:850px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+.legal-page .section-number{
+color:#666;
+}
+
+.legal-badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+
+margin-bottom:26px;
+padding:9px 16px;
+
+border:1px solid rgba(255,255,255,.25);
+border-radius:999px;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+color:#ccc;
+
+}
+
+.legal-badge .dot{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#7fffb0;
+box-shadow:0 0 0 rgba(127,255,176,.6);
+animation:badgePulse 2s infinite;
+}
+
+@keyframes badgePulse{
+0%{box-shadow:0 0 0 0 rgba(127,255,176,.55);}
+70%{box-shadow:0 0 0 9px rgba(127,255,176,0);}
+100%{box-shadow:0 0 0 0 rgba(127,255,176,0);}
+}
+
+.legal-text{
+color:#aaa;
+font-size:14px;
+line-height:2;
+margin-top:35px;
+}
+
+.legal-highlight{
+color:#fff;
+font-size:clamp(25px,4vw,45px);
+line-height:1.1;
+letter-spacing:-1px;
+margin-top:40px;
+
+position:relative;
+display:inline-block;
+}
+
+.legal-highlight::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+height:2px;
+width:100%;
+background:linear-gradient(90deg,#fff,transparent);
+transform-origin:left;
+transform:scaleX(0);
+animation:lineGrow 1.1s cubic-bezier(.22,1,.36,1) .3s forwards;
+}
+
+@keyframes lineGrow{
+to{transform:scaleX(1);}
+}
+
+.legal-owner-card{
+margin-top:45px;
+
+display:flex;
+align-items:center;
+gap:20px;
+
+padding:22px 26px;
+
+border:1px solid #333;
+background:rgba(255,255,255,.03);
+
+transition:.4s ease;
+}
+
+.legal-owner-card:hover{
+border-color:#666;
+background:rgba(255,255,255,.055);
+transform:translateY(-3px);
+}
+
+.legal-owner-avatar{
+width:52px;
+height:52px;
+flex-shrink:0;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:#fff;
+color:#111;
+
+font-size:16px;
+letter-spacing:-1px;
+font-weight:bold;
+}
+
+.legal-owner-card strong{
+display:block;
+font-size:15px;
+letter-spacing:-.3px;
+margin-bottom:4px;
+}
+
+.legal-owner-card span{
+color:#888;
+font-size:11px;
+letter-spacing:.5px;
+}
+
+.legal-points{
+margin-top:45px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.legal-point{
+border-top:1px solid #333;
+padding-top:16px;
+transition:.4s ease;
+}
+
+.legal-point:hover{
+border-top-color:#fff;
+transform:translateY(-4px);
+}
+
+.legal-point .legal-point-icon{
+font-size:20px;
+margin-bottom:12px;
+display:block;
+}
+
+.legal-point strong{
+display:block;
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:2px;
+margin-bottom:8px;
+}
+
+.legal-point p{
+color:#888;
+font-size:11px;
+line-height:1.7;
+}
+
+.legal-cta{
+margin-top:55px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+
+padding:26px 28px;
+
+border:1px solid rgba(255,255,255,.18);
+
+background:linear-gradient(135deg,rgba(255,255,255,.05),transparent);
+
+}
+
+.legal-cta-text strong{
+display:block;
+font-size:15px;
+margin-bottom:6px;
+letter-spacing:-.2px;
+}
+
+.legal-cta-text span{
+color:#888;
+font-size:11px;
+}
+
+.legal-cta-button{
+display:inline-flex;
+align-items:center;
+gap:12px;
+
+padding:15px 22px;
+
+background:#fff;
+color:#111;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+transition:.35s ease;
+position:relative;
+overflow:hidden;
+}
+
+.legal-cta-button:hover{
+background:#e8e7e1;
+transform:translateY(-3px);
+}
+
+.legal-cta-button svg{
+transition:.35s ease;
+}
+
+.legal-cta-button:hover svg{
+transform:translateX(5px);
+}
+
+.legal-footer{
+margin-top:70px;
+padding-top:20px;
+border-top:1px solid #333;
+
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+
+color:#666;
+font-size:8px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+}
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+header{
+    height:68px;
+    padding:8px 5%;
+}
+
+.header-logo img{
+    width:115px;
+    max-height:48px;
+}
+
+.menu-button{
+    width:40px;
+    height:40px;
+}
+
+.menu-hint{
+    font-size:8px;
+    padding:7px 10px;
+}
+
+.page{
+    padding:95px 5% 40px;
+}
+
+#home{
+    padding:90px 5% 40px;
+}
+
+.hero h1{
+    font-size:clamp(48px,14vw,68px);
+    letter-spacing:-4px;
+}
+
+.hero-description{
+    font-size:12px;
+    margin-top:28px;
+}
+
+.hero-decoration{
+    right:-280px;
+    bottom:80px;
+    width:430px;
+    height:430px;
+}
+
+.home-bottom{
+    left:5%;
+    right:5%;
+}
+
+.section-title{
+    font-size:48px;
+}
+
+.service{
+    grid-template-columns:30px 1fr 20px;
+    padding:23px 0;
+}
+
+.service h3{
+    font-size:19px;
+}
+
+.service p{
+    font-size:11px;
+}
+
+.studio-page{
+    align-items:flex-start;
+    padding-top:100px;
+}
+
+.studio-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+}
+
+.studio-main-text{
+    font-size:31px;
+}
+
+.studio-description{
+    font-size:12px;
+    margin-top:28px;
+}
+
+.studio-details{
+    grid-template-columns:1fr;
+    gap:25px;
+    margin-top:40px;
+}
+
+.portfolio{
+    grid-template-columns:1fr;
+}
+
+.portfolio-item,
+.portfolio-item.large{
+    height:280px;
+}
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.form-group.full{
+    grid-column:auto;
+}
+
+.contact-page{
+    align-items:flex-start;
+    padding-top:120px;
+}
+
+.contact h2{
+    font-size:52px;
+    letter-spacing:-4px;
+}
+
+.contact-info{
+    flex-direction:column;
+}
+
+.contact-button{
+    text-align:center;
+}
+
+.menu-link{
+    font-size:32px;
+    letter-spacing:-2px;
+}
+
+.legal-bg-orbit{
+    width:320px;
+    height:320px;
+    top:-120px;
+    right:-140px;
+}
+
+.legal-owner-card{
+    flex-direction:column;
+    align-items:flex-start;
+    text-align:left;
+}
+
+.legal-points{
+    grid-template-columns:1fr;
+    gap:25px;
+}
+
+.legal-cta{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+*{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<a href="#home" class="header-logo" data-page="home">
+<img src="logo-header.png" alt="Arka Design">
+</a>
+
+<div style="position:relative;">
+<button class="menu-button" id="menuButton" aria-label="Apri menu" aria-expanded="false">
+<span></span>
+<span></span>
+</button>
+<span class="menu-hint" id="menuHint">Esplora il menu →</span>
+</div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay">
+<div class="menu-content">
+<span class="menu-label">
+Arka Design · Creative Studio
+</span>
+<nav class="menu-links">
+<a href="#home" class="menu-link" data-page="home">
+<span class="menu-link-number">01</span>
+HOME
+</a>
+<a href="#servizi" class="menu-link" data-page="servizi">
+<span class="menu-link-number">02</span>
+SERVIZI
+</a>
+<a href="#studio" class="menu-link" data-page="studio">
+<span class="menu-link-number">03</span>
+STUDIO
+</a>
+<a href="#portfolio" class="menu-link" data-page="portfolio">
+<span class="menu-link-number">04</span>
+PORTFOLIO
+</a>
+<a href="#assistenza" class="menu-link" data-page="assistenza">
+<span class="menu-link-number">05</span>
+ASSISTENZA
+</a>
+<a href="#legale" class="menu-link" data-page="legale">
+<span class="menu-link-number">06</span>
+INFO LEGALI
+</a>
+</nav>
+</div>
+</div>
+
+<main>
+
+<!-- HOME -->
+<section class="page hero active" id="home">
+<div class="hero-content">
+<div class="hero-label">
+Creative Studio · Italy
+</div>
+<h1>
+<span class="line"><span class="reveal">IDEE.</span></span>
+<span class="line"><span class="reveal outline">IMMAGINI.</span></span>
+<span class="line"><span class="reveal">IDENTITÀ.</span></span>
+</h1>
+<p class="hero-description">
+Arka Design trasforma idee, visioni e progetti in identità visive, immagini, contenuti digitali ed esperienze capaci di lasciare il segno.
+</p>
+<a href="#servizi" class="hero-menu-call" data-page="servizi">
+Scopri cosa facciamo
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+</div>
+<div class="hero-decoration"></div>
+<div class="home-bottom">
+<span>Arka Design</span>
+<span class="blinking-cta">Apri il menu per esplorare →</span>
+</div>
+</section>
+
+<!-- SERVIZI -->
+<section class="page services-page" id="servizi">
+<div class="section-header reveal-up">
+<span class="section-number">
+02 / SERVIZI
+</span>
+<h2 class="section-title">
+COSA<br>FACCIAMO
+</h2>
+</div>
+<p class="services-intro reveal-up">
+Ogni progetto nasce dall'incontro tra creatività, strategia e attenzione ai dettagli. Costruiamo soluzioni visive e digitali pensate per valorizzare il tuo brand e renderlo riconoscibile.
+</p>
+<div class="services">
+<div class="service reveal-up">
+<span class="service-number">01</span>
+<div>
+<h3>Logo & Brand Identity</h3>
+<p>
+Creiamo loghi, sistemi visivi, palette cromatiche, tipografia e linee guida per costruire un'identità coerente, elegante e riconoscibile.
+</p>
+</div>
+<span class="service-arrow">↗</span>
+</div>
+
+<div class="service reveal-up">
+<span class="service-number">02</span>
+<div>
+<h3>Photography</h3>
+<p>
+Fotografia professionale per brand, prodotti, eventi, moda, lifestyle e social media. Ogni immagine viene studiata per comunicare qualità e personalità.
+</p>
+</div>
+<span class="service-arrow">↗</span>
+</div>
+
+<div class="service reveal-up">
+<span class="service-number">03</span>
+<div>
+<h3>Video & Commercial</h3>
+<p>
+Produzione di video, commercial, reel e contenuti cinematografici pensati per raccontare il tuo progetto in modo coinvolgente.
+</p>
+</div>
+<span class="service-arrow">↗</span>
+</div>
+
+<div class="service reveal-up">
+<span class="service-number">04</span>
+<div>
+<h3>Web Design</h3>
+<p>
+Progettiamo siti web moderni, responsive e visivamente distintivi, con particolare attenzione all'esperienza dell'utente e alla presentazione del brand.
+</p>
+</div>
+<span class="service-arrow">↗</span>
+</div>
+
+<div class="service reveal-up">
+<span class="service-number">05</span>
+<div>
+<h3>Social Media</h3>
+<p>
+Creiamo contenuti e identità social coerenti, curando visual, grafiche e comunicazione per rafforzare la presenza digitale del brand.
+</p>
+</div>
+<span class="service-arrow">↗</span>
+</div>
+
+<div class="service reveal-up">
+<span class="service-number">06</span>
+<div>
+<h3>Branding</h3>
+<p>
+Dalla strategia al linguaggio visivo, sviluppiamo brand capaci di distinguersi, comunicare valore e costruire una relazione duratura con il pubblico.
+</p>
+</div>
+<span class="service-arrow">↗</span>
+</div>
+</div>
+</section>
+
+<!-- STUDIO -->
+<section class="page studio-page" id="studio">
+<div class="studio-grid">
+<div>
+<span class="section-number">
+03 / LO STUDIO
+</span>
+</div>
+<div>
+<p class="studio-main-text reveal-up">
+Non creiamo semplicemente <span>immagini.</span> Creiamo percezioni, identità e mondi visivi.
+</p>
+<p class="studio-description reveal-up">
+Arka Design nasce dalla volontà di unire estetica, comunicazione e tecnologia in un unico processo creativo. Ogni progetto viene sviluppato con cura, partendo dall'idea iniziale fino alla sua forma finale.
+Crediamo in un design essenziale, elegante e senza tempo.
+Un approccio contemporaneo dove ogni dettaglio ha uno
+scopo preciso: raccontare qualcosa.
+</p>
+<div class="studio-details">
+<div class="studio-detail reveal-up">
+<strong>01 · Visione</strong>
+<p>
+Pensiamo prima al significato, poi alla forma.
+</p>
+</div>
+<div class="studio-detail reveal-up">
+<strong>02 · Metodo</strong>
+<p>
+Strategia, creatività e precisione in ogni fase.
+</p>
+</div>
+<div class="studio-detail reveal-up">
+<strong>03 · Estetica</strong>
+<p>
+Minimalismo, eleganza e attenzione ai dettagli.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="page" id="portfolio">
+<div class="section-header reveal-up">
+<span class="section-number">
+04 / LAVORI SELEZIONATI
+</span>
+<h2 class="section-title">
+PROGETTI
+</h2>
+</div>
+<div class="portfolio">
+<div class="portfolio-item large reveal-up">
+<img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80" class="portfolio-image" alt="Brand Identity">
+<div class="portfolio-overlay">
+<span>Brand Identity</span>
+<h3>Identità Visiva</h3>
+</div>
+</div>
+
+<div class="portfolio-item reveal-up">
+<img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" class="portfolio-image" alt="Web Design">
+<div class="portfolio-overlay">
+<span>Digital</span>
+<h3>Web Design</h3>
+</div>
+</div>
+
+<div class="portfolio-item reveal-up">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80" class="portfolio-image" alt="Photography">
+<div class="portfolio-overlay">
+<span>Photography</span>
+<h3>Storie Visive</h3>
+</div>
+</div>
+
+<div class="portfolio-item large reveal-up">
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80" class="portfolio-image" alt="Video Production">
+<div class="portfolio-overlay">
+<span>Video Production</span>
+<h3>Commercial</h3>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ASSISTENZA -->
+<section class="page" id="assistenza">
+<div class="form-container">
+<div class="section-header reveal-up">
+<span class="section-number">
+05 / ASSISTENZA
+</span>
+<h2 class="section-title">
+COME<br>
+POSSIAMO<br>
+AIUTARTI?
+</h2>
+</div>
+<p class="form-intro reveal-up">
+Hai bisogno di assistenza, hai riscontrato un problema o vuoi comunicarci una richiesta? Compila il modulo. Il tuo programma email preparerà automaticamente la richiesta da inviare ad Arka Design.
+</p>
+<form id="supportForm" class="reveal-up">
+<div class="form-grid">
+<div class="form-group">
+<label for="supportName">
+Nome e cognome
+</label>
+<input type="text" id="supportName" placeholder="Mario Rossi" required>
+</div>
+<div class="form-group">
+<label for="supportEmail">
+Email
+</label>
+<input type="email" id="supportEmail" placeholder="nome@email.it" required>
+</div>
+<div class="form-group full">
+<label for="supportSubject">
+Oggetto
+</label>
+<input type="text" id="supportSubject" placeholder="Richiesta di assistenza" required>
+</div>
+<div class="form-group full">
+<label for="supportProblem">
+Descrivi la richiesta
+</label>
+<textarea id="supportProblem" placeholder="Descrivi nel modo più dettagliato possibile..." required></textarea>
+</div>
+</div>
+<button class="form-submit" type="submit">
+Invia richiesta assistenza →
+</button>
+</form>
+</div>
+</section>
+
+<!-- CONTATTI -->
+<section class="page contact-page" id="contatti">
+<div class="contact">
+<span class="section-number reveal-up">
+06 / CONTATTI
+</span>
+<h2 class="reveal-up">
+PARLIAMO<br>
+<span>DEL TUO PROGETTO.</span>
+</h2>
+<div class="contact-info reveal-up">
+<a href="mailto:arkadesign365@gmail.com" class="contact-button">
+Email →
+</a>
+<a href="tel:+393791944748" class="contact-button">
+Chiama →
+</a>
+<a href="https://wa.me/393791944748" target="_blank" class="contact-button">
+WhatsApp →
+</a>
+</div>
+</div>
+</section>
+
+<!-- INFO LEGALI -->
+<section class="page legal-page" id="legale">
+<div class="legal-bg-orbit"></div>
+<div class="legal-content">
+<span class="section-number reveal-up">
+07 / INFO LEGALI
+</span>
+
+<div class="legal-badge reveal-up">
+<span class="dot"></span>
+Progetto senza scopo di lucro
+</div>
+
+<h2 class="section-title reveal-up">
+INFO<br>
+LEGALI
+</h2>
+
+<p class="legal-highlight reveal-up">
+Questo sito non è realizzato a scopo di lucro.
+</p>
+
+<p class="legal-text reveal-up">
+Il presente sito web appartiene a <strong>Luigi D'Amico</strong>.
+Il sito è realizzato con finalità informative e creative e non persegue
+finalità di lucro.
+<br><br>
+Tutti i contenuti presenti all'interno del sito, inclusi testi, elementi grafici,
+immagini, loghi, layout e materiali creativi, appartengono al relativo
+proprietario o sono utilizzati nel rispetto dei diritti applicabili.
+<br><br>
+È vietata la riproduzione, copia, distribuzione o modifica dei contenuti
+senza preventiva autorizzazione.
+<br><br>
+Luigi D'Amico si riserva tutti i diritti sul sito e sui relativi contenuti.
+</p>
+
+<div class="legal-owner-card reveal-up">
+<div class="legal-owner-avatar">LD</div>
+<div>
+<strong>Luigi D'Amico</strong>
+<span>Titolare del sito · Tutti i diritti riservati</span>
+</div>
+</div>
+
+<div class="legal-points">
+<div class="legal-point reveal-up">
+<span class="legal-point-icon">◎</span>
+<strong>Natura del progetto</strong>
+<p>Sito realizzato senza alcuno scopo di lucro, per finalità puramente informative e creative.</p>
+</div>
+<div class="legal-point reveal-up">
+<span class="legal-point-icon">✦</span>
+<strong>Proprietà dei contenuti</strong>
+<p>Testi, immagini, grafiche e materiali appartengono a Luigi D'Amico o sono usati nel rispetto dei diritti applicabili.</p>
+</div>
+<div class="legal-point reveal-up">
+<span class="legal-point-icon">◈</span>
+<strong>Diritti riservati</strong>
+<p>Ogni riproduzione, copia o modifica dei contenuti richiede l'autorizzazione preventiva del titolare.</p>
+</div>
+</div>
+
+<div class="legal-cta reveal-up">
+<div class="legal-cta-text">
+<strong>Vuoi scoprire il resto del sito?</strong>
+<span>Apri il menu e naviga tra servizi, studio e portfolio.</span>
+</div>
+<button class="legal-cta-button" id="legalMenuOpen">
+Apri il menu
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</div>
+
+<div class="legal-footer">
+<span>Arka Design · Luigi D'Amico · All Rights Reserved</span>
+<span>Sito non a scopo di lucro</span>
+</div>
+</div>
+</section>
+
+</main>
+
+<script>
+/* =========================================================
+MENU
+========================================================= */
+
+const menuButton=document.getElementById("menuButton");
+const menuOverlay=document.getElementById("menuOverlay");
+const menuHint=document.getElementById("menuHint");
+const legalMenuOpen=document.getElementById("legalMenuOpen");
+
+const links=document.querySelectorAll("[data-page]");
+const pages=document.querySelectorAll(".page");
+
+function closeMenu(){
+
+menuOverlay.classList.remove("open");
+menuButton.classList.remove("active");
+
+menuButton.setAttribute(
+    "aria-expanded",
+    "false"
+);
+
+}
+
+function openMenu(){
+
+menuOverlay.classList.add("open");
+menuButton.classList.add("active");
+
+menuButton.setAttribute(
+    "aria-expanded",
+    "true"
+);
+
+menuHint.classList.remove("show");
+
+}
+
+menuButton.addEventListener("click",()=>{
+
+if(menuOverlay.classList.contains("open")){
+    closeMenu();
+}else{
+    openMenu();
+}
+
+});
+
+if(legalMenuOpen){
+legalMenuOpen.addEventListener("click",openMenu);
+}
+
+function showPage(id){
+
+pages.forEach(page=>{
+    page.classList.remove("active");
+});
+
+const target=document.getElementById(id);
+
+if(target){
+    target.classList.add("active");
+    target.scrollTop=0;
+    triggerReveals(target);
+}
+
+closeMenu();
+
+}
+
+links.forEach(link=>{
+
+link.addEventListener("click",event=>{
+
+    event.preventDefault();
+
+    const id=link.dataset.page;
+
+    showPage(id);
+
+    history.pushState(
+        null,
+        "",
+        "#"+id
+    );
+
+});
+
+});
+
+function loadHash(){
+
+const hash=
+    window.location.hash.replace("#","");
+
+if(hash && document.getElementById(hash)){
+    showPage(hash);
+}else{
+    showPage("home");
+}
+
+}
+
+window.addEventListener("hashchange",loadHash);
+window.addEventListener("popstate",loadHash);
+
+document.addEventListener("keydown",event=>{
+
+if(event.key==="Escape"){
+    closeMenu();
+}
+
+});
+
+/* invito ad aprire il menu dopo qualche secondo di inattività */
+setTimeout(()=>{
+if(!menuOverlay.classList.contains("open")){
+    menuHint.classList.add("show");
+}
+},2600);
+
+setTimeout(()=>{
+menuHint.classList.remove("show");
+},9000);
+
+/* =========================================================
+REVEAL ON SCROLL / ON PAGE CHANGE
+========================================================= */
+
+const revealObserver=new IntersectionObserver(entries=>{
+entries.forEach((entry,i)=>{
+    if(entry.isIntersecting){
+        setTimeout(()=>{
+            entry.target.classList.add("in-view");
+        },i*70);
+        revealObserver.unobserve(entry.target);
+    }
+});
+},{threshold:.15});
+
+function triggerReveals(container){
+const items=container.querySelectorAll(".reveal-up:not(.in-view)");
+items.forEach(item=>revealObserver.observe(item));
+}
+
+document.querySelectorAll(".page").forEach(page=>{
+triggerReveals(page);
+});
+
+/* =========================================================
+ASSISTENZA
+========================================================= */
+
+const supportForm=
+document.getElementById("supportForm");
+
+supportForm.addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const name=
+    document.getElementById("supportName")
+    .value.trim();
+
+const email=
+    document.getElementById("supportEmail")
+    .value.trim();
+
+const subjectText=
+    document.getElementById("supportSubject")
+    .value.trim();
+
+const problem=
+    document.getElementById("supportProblem")
+    .value.trim();
+
+const subject=
+    "Assistenza - "+subjectText;
+
+const body=
+    "NUOVA RICHIESTA DI ASSISTENZA\n\n"+
+    "NOME E COGNOME:\n"+
+    name+
+    "\n\n"+
+    "EMAIL:\n"+
+    email+
+    "\n\n"+
+    "OGGETTO:\n"+
+    subjectText+
+    "\n\n"+
+    "DESCRIZIONE:\n"+
+    problem+
+    "\n\n"+
+    "--------------------------------\n"+
+    "Richiesta inviata dal sito Arka Design.";
+
+window.location.href=
+    "mailto:arkadesign365@gmail.com"+
+    "?subject="+
+    encodeURIComponent(subject)+
+    "&body="+
+    encodeURIComponent(body);
+
+});
+
+loadHash();
+
+</script>
+</body>
+</html>
