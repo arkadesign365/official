@@ -6,6 +6,20 @@
 <title>Arka Design | Creative Studio</title>
 <meta name="description" content="Arka Design - Creative Studio per branding, fotografia, video, social media e web design.">
 
+<!--
+=========================================================
+GOOGLE ANALYTICS 4
+=========================================================
+1. Crea una proprietà GA4 su https://analytics.google.com
+2. Copia il tuo "ID misurazione" (formato: G-XXXXXXXXXX)
+3. Sostituisci G-XXXXXXXXXX qui sotto con il tuo ID
+Lo script NON parte da solo: si attiva solo dopo che il
+visitatore clicca "Accetta" sul banner cookie (vedi JS in fondo).
+-->
+<script>
+window.GA_MEASUREMENT_ID = "G-F3YYCGLY1D";
+</script>
+
 <style>
 /* =========================================================
 RESET
@@ -2335,6 +2349,42 @@ try{
 }catch(err){}
 }
 
+/* =========================================================
+GOOGLE ANALYTICS · si carica SOLO dopo consenso "Accetta"
+========================================================= */
+
+function loadGoogleAnalytics(){
+
+const id=window.GA_MEASUREMENT_ID;
+
+if(!id || id==="G-XXXXXXXXXX"){
+    console.warn("Google Analytics non configurato: inserisci il tuo ID misurazione GA4 nell'head del sito.");
+    return;
+}
+
+if(window.gaLoaded){
+    return;
+}
+window.gaLoaded=true;
+
+const script=document.createElement("script");
+script.async=true;
+script.src="https://www.googletagmanager.com/gtag/js?id="+id;
+document.head.appendChild(script);
+
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+window.gtag=gtag;
+
+gtag("js",new Date());
+gtag("config",id,{anonymize_ip:true});
+
+}
+
+if(getCookieConsent()==="accepted"){
+loadGoogleAnalytics();
+}
+
 if(!getCookieConsent()){
 setTimeout(()=>{
     cookieBanner.classList.add("show");
@@ -2344,6 +2394,7 @@ setTimeout(()=>{
 cookieAccept.addEventListener("click",()=>{
 setCookieConsent("accepted");
 cookieBanner.classList.remove("show");
+loadGoogleAnalytics();
 });
 
 cookieReject.addEventListener("click",()=>{
