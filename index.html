@@ -376,7 +376,6 @@ align-items:center;
 }
 
 .hero{
-position:relative;
 }
 
 .hero-content{
@@ -956,7 +955,6 @@ INFO LEGALI
 background:#111;
 color:#fff;
 
-position:relative;
 overflow-y:auto;
 overflow-x:hidden;
 
@@ -1967,65 +1965,7 @@ items.forEach(item=>revealObserver.observe(item));
 document.querySelectorAll(".page").forEach(page=>{
 triggerReveals(page);
 });
-
-/* =========================================================
-ASSISTENZA
-========================================================= */
-
-const supportForm=
-document.getElementById("supportForm");
-
-supportForm.addEventListener("submit",event=>{
-
-event.preventDefault();
-
-const name=
-    document.getElementById("supportName")
-    .value.trim();
-
-const email=
-    document.getElementById("supportEmail")
-    .value.trim();
-
-const subjectText=
-    document.getElementById("supportSubject")
-    .value.trim();
-
-const problem=
-    document.getElementById("supportProblem")
-    .value.trim();
-
-const subject=
-    "Assistenza - "+subjectText;
-
-const body=
-    "NUOVA RICHIESTA DI ASSISTENZA\n\n"+
-    "NOME E COGNOME:\n"+
-    name+
-    "\n\n"+
-    "EMAIL:\n"+
-    email+
-    "\n\n"+
-    "OGGETTO:\n"+
-    subjectText+
-    "\n\n"+
-    "DESCRIZIONE:\n"+
-    problem+
-    "\n\n"+
-    "--------------------------------\n"+
-    "Richiesta inviata dal sito Arka Design.";
-
-window.location.href=
-    "mailto:arkadesign365@gmail.com"+
-    "?subject="+
-    encodeURIComponent(subject)+
-    "&body="+
-    encodeURIComponent(body);
-
-});
-
-loadHash();
-
 </script>
+
 </body>
 </html>
