@@ -96,6 +96,82 @@ max-height:58px;
 object-fit:contain;
 }
 
+.header-actions{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+/* Bottone ornato "Eventi" -> rimanda al sito Arka Design Events */
+.events-button{
+display:inline-flex;
+align-items:center;
+gap:9px;
+
+padding:11px 20px;
+
+border:1px solid #111;
+border-radius:999px;
+
+background:transparent;
+color:#111;
+
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:2px;
+
+position:relative;
+overflow:hidden;
+
+cursor:pointer;
+
+transition:color .4s ease,border-color .4s ease,transform .35s ease;
+}
+
+.events-button::before{
+content:"";
+position:absolute;
+inset:0;
+background:#111;
+transform:translateX(-102%);
+transition:transform .45s cubic-bezier(.22,1,.36,1);
+z-index:0;
+}
+
+.events-button:hover::before,
+.events-button:focus-visible::before{
+transform:translateX(0);
+}
+
+.events-button:hover,
+.events-button:focus-visible{
+border-color:#111;
+color:#fff;
+transform:translateY(-2px);
+}
+
+.events-button span,
+.events-button svg{
+position:relative;
+z-index:1;
+transition:transform .35s ease;
+}
+
+.events-button:hover svg{
+transform:translate(2px,-2px);
+}
+
+.events-button-dot{
+font-size:11px;
+line-height:1;
+animation:eventsDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes eventsDotPulse{
+0%,100%{opacity:1;transform:scale(1);}
+50%{opacity:.35;transform:scale(.82);}
+}
+
 .menu-button{
 width:46px;
 height:46px;
@@ -1420,6 +1496,21 @@ header{
     max-height:48px;
 }
 
+.header-actions{
+    gap:8px;
+}
+
+.events-button{
+    padding:9px 13px;
+    font-size:8px;
+    gap:6px;
+    letter-spacing:1.5px;
+}
+
+.events-button svg{
+    display:none;
+}
+
 .menu-button{
     width:40px;
     height:40px;
@@ -1580,12 +1671,22 @@ header{
 <img src="logo-header.png" alt="Arka Design">
 </a>
 
+<div class="header-actions">
+
+<a href="https://arkadesign365.github.io/events/" target="_blank" rel="noopener" class="events-button">
+<span class="events-button-dot">✦</span>
+<span>Eventi</span>
+<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+</a>
+
 <div style="position:relative;">
 <button class="menu-button" id="menuButton" aria-label="Apri menu" aria-expanded="false">
 <span></span>
 <span></span>
 </button>
 <span class="menu-hint" id="menuHint">Esplora il menu →</span>
+</div>
+
 </div>
 </header>
 
