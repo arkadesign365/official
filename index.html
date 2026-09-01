@@ -13,8 +13,7 @@ GOOGLE ANALYTICS 4
 1. Crea una proprietà GA4 su https://analytics.google.com
 2. Copia il tuo "ID misurazione" (formato: G-XXXXXXXXXX)
 3. Sostituisci G-XXXXXXXXXX qui sotto con il tuo ID
-Lo script NON parte da solo: si attiva solo dopo che il
-visitatore clicca "Accetta" sul banner cookie (vedi JS in fondo).
+Lo script parte automaticamente al caricamento della pagina.
 -->
 <script>
 window.GA_MEASUREMENT_ID = "G-F3YYCGLY1D";
@@ -1406,106 +1405,6 @@ letter-spacing:2px;
 }
 
 /* =========================================================
-COOKIE BANNER
-========================================================= */
-
-.cookie-banner{
-position:fixed;
-left:0;
-right:0;
-bottom:0;
-z-index:3000;
-
-background:#111;
-color:#fff;
-
-padding:22px 5%;
-
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:30px;
-flex-wrap:wrap;
-
-transform:translateY(110%);
-transition:transform .55s cubic-bezier(.22,1,.36,1);
-
-border-top:1px solid rgba(255,255,255,.12);
-}
-
-.cookie-banner.show{
-transform:translateY(0);
-}
-
-.cookie-banner-text{
-max-width:640px;
-font-size:12px;
-line-height:1.7;
-color:#ccc;
-}
-
-.cookie-banner-text strong{
-color:#fff;
-}
-
-.cookie-banner-actions{
-display:flex;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.cookie-btn{
-border:1px solid rgba(255,255,255,.3);
-background:transparent;
-color:#fff;
-
-padding:13px 20px;
-
-cursor:pointer;
-
-font-size:9px;
-text-transform:uppercase;
-letter-spacing:2px;
-
-transition:.3s ease;
-white-space:nowrap;
-}
-
-.cookie-btn:hover{
-border-color:#fff;
-}
-
-.cookie-btn.primary{
-background:#fff;
-color:#111;
-border-color:#fff;
-}
-
-.cookie-btn.primary:hover{
-background:#e8e7e1;
-}
-
-@media(max-width:600px){
-
-.cookie-banner{
-    padding:20px 5%;
-    flex-direction:column;
-    align-items:flex-start;
-}
-
-.cookie-banner-actions{
-    width:100%;
-}
-
-.cookie-btn{
-    flex:1;
-    text-align:center;
-}
-
-}
-
-/* =========================================================
 MOBILE
 ========================================================= */
 
@@ -2131,17 +2030,6 @@ Apri il menu
 
 </main>
 
-<!-- COOKIE BANNER -->
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Informativa sui cookie">
-<div class="cookie-banner-text">
-Questo sito utilizza <strong>cookie tecnici</strong> necessari al suo funzionamento. Continuando la navigazione o cliccando su "Accetta" acconsenti al loro utilizzo. Per maggiori informazioni consulta la sezione <strong>Info Legali</strong>.
-</div>
-<div class="cookie-banner-actions">
-<button class="cookie-btn" id="cookieReject" type="button">Rifiuta</button>
-<button class="cookie-btn primary" id="cookieAccept" type="button">Accetta</button>
-</div>
-</div>
-
 <script>
 /* =========================================================
 MENU
@@ -2327,30 +2215,7 @@ button.addEventListener("click",async ()=>{
 });
 
 /* =========================================================
-COOKIE BANNER
-========================================================= */
-
-const cookieBanner=document.getElementById("cookieBanner");
-const cookieAccept=document.getElementById("cookieAccept");
-const cookieReject=document.getElementById("cookieReject");
-const COOKIE_KEY="arka_cookie_consent";
-
-function getCookieConsent(){
-try{
-    return localStorage.getItem(COOKIE_KEY);
-}catch(err){
-    return null;
-}
-}
-
-function setCookieConsent(value){
-try{
-    localStorage.setItem(COOKIE_KEY,value);
-}catch(err){}
-}
-
-/* =========================================================
-GOOGLE ANALYTICS · si carica SOLO dopo consenso "Accetta"
+GOOGLE ANALYTICS · si carica direttamente al caricamento della pagina
 ========================================================= */
 
 function loadGoogleAnalytics(){
@@ -2381,26 +2246,7 @@ gtag("config",id,{anonymize_ip:true});
 
 }
 
-if(getCookieConsent()==="accepted"){
 loadGoogleAnalytics();
-}
-
-if(!getCookieConsent()){
-setTimeout(()=>{
-    cookieBanner.classList.add("show");
-},600);
-}
-
-cookieAccept.addEventListener("click",()=>{
-setCookieConsent("accepted");
-cookieBanner.classList.remove("show");
-loadGoogleAnalytics();
-});
-
-cookieReject.addEventListener("click",()=>{
-setCookieConsent("rejected");
-cookieBanner.classList.remove("show");
-});
 </script>
 
 </body>
